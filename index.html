@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام Micro-ERP - تسجيل الدخول</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .login-container {
+            max-width: 450px;
+            width: 90%;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .login-header i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .login-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .login-body {
+            padding: 40px;
+        }
+
+        .form-control {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .admin-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .admin-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .admin-link a:hover {
+            text-decoration: underline;
+        }
+
+        .license-manager {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .license-manager.active {
+            display: flex;
+        }
+
+        .manager-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .manager-header {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .manager-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .manager-body {
+            padding: 20px;
+            max-height: calc(90vh - 140px);
+            overflow-y: auto;
+        }
+
+        .license-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .license-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .license-code {
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .license-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .license-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-expired {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .password-prompt {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .password-prompt.active {
+            display: flex;
+        }
+
+        .password-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 90%;
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .password-header {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .password-body {
+            padding: 30px;
+        }
+
+        .alert {
+            border-radius: 8px;
+            padding: 12px 15px;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحة تسجيل الدخول الرئيسية -->
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="bi bi-shield-lock"></i>
+                <h2>نظام Micro-ERP</h2>
+                <p>أدخل كود الترخيص للدخول إلى النظام</p>
+            </div>
+            <div class="login-body">
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="licenseCode" class="form-label">كود الترخيص</label>
+                        <input type="text" class="form-control" id="licenseCode" placeholder="أدخل كود الترخيص" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100" id="loginBtn">
+                        <span id="loginBtnText">دخول إلى النظام</span>
+                        <div class="loading-spinner" id="loginSpinner" style="display: none;"></div>
+                    </button>
+                </form>
+                <div class="admin-link">
+                    <a href="#" id="adminAccessLink">الدخول إلى لوحة إدارة التراخيص</a>
+                </div>
+                <div id="loginMessage" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إدخال كلمة المرور للإدارة -->
+    <div class="password-prompt" id="passwordPrompt">
+        <div class="password-card">
+            <div class="password-header">
+                <h3>التحقق من الهوية</h3>
+            </div>
+            <div class="password-body">
+                <form id="passwordForm">
+                    <div class="mb-3">
+                        <label for="adminPassword" class="form-label">كلمة المرور للإدارة</label>
+                        <input type="password" class="form-control" id="adminPassword" placeholder="أدخل كلمة المرور" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">دخول</button>
+                </form>
+                <div id="passwordMessage" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة إدارة التراخيص -->
+    <div class="license-manager" id="licenseManager">
+        <div class="manager-card">
+            <div class="manager-header">
+                <h3><i class="bi bi-gear-fill me-2"></i> لوحة إدارة التراخيص</h3>
+                <button type="button" class="btn-close btn-close-white" id="closeManager"></button>
+            </div>
+            <div class="manager-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4>التراخيص المتاحة</h4>
+                    <button class="btn btn-success" id="generateLicenseBtn">
+                        <i class="bi bi-plus-circle me-1"></i> توليد ترخيص جديد
+                    </button>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="card-title mb-0">توليد ترخيص جديد</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="licenseForm">
+                                    <div class="mb-3">
+                                        <label for="licenseDays" class="form-label">مدة الصلاحية (بالأيام)</label>
+                                        <input type="number" class="form-control" id="licenseDays" min="1" max="365" value="30" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="licenseNote" class="form-label">ملاحظة (اختياري)</label>
+                                        <input type="text" class="form-control" id="licenseNote" placeholder="ملاحظة عن الترخيص">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">توليد الترخيص</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="card-title mb-0">إحصائيات التراخيص</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>إجمالي التراخيص:</span>
+                                    <strong id="totalLicenses">0</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>التراخيص النشطة:</span>
+                                    <strong id="activeLicenses">0</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>التراخيص المنتهية:</span>
+                                    <strong id="expiredLicenses">0</strong>
+                                </div>
+                                <hr>
+                                <div class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary" id="refreshLicensesBtn">
+                                        <i class="bi bi-arrow-clockwise"></i> تحديث من GitHub
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="licensesList">
+                    <!-- سيتم تعبئتها ديناميكياً -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== المتغيرات العامة ====================
+        const ADMIN_PASSWORD = "123";
+        // رابط ملف التراخيص على GitHub - سيتم تحديثه يدوياً
+        const LICENSES_JSON_URL = "https://gist.githubusercontent.com/Akrm20/0da9fa6966d00abb719b091fda8766a8/raw/82ad2bb7c8ed8913b01110c413edd1b77b040e18/licenses.json";
+        let licenses = [];
+
+        // ==================== تهيئة الصفحة ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث عرض التراخيص عند تحميل الصفحة
+            loadLicensesFromGitHub();
+            
+            // إضافة مستمعي الأحداث
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('adminAccessLink').addEventListener('click', showPasswordPrompt);
+            document.getElementById('passwordForm').addEventListener('submit', handlePasswordSubmit);
+            document.getElementById('closeManager').addEventListener('click', closeLicenseManager);
+            document.getElementById('generateLicenseBtn').addEventListener('click', generateLicense);
+            document.getElementById('licenseForm').addEventListener('submit', generateLicense);
+            document.getElementById('refreshLicensesBtn').addEventListener('click', loadLicensesFromGitHub);
+        });
+
+        // ==================== دوال إدارة التراخيص ====================
+
+        /**
+         * جلب التراخيص من ملف GitHub
+         */
+        async function loadLicensesFromGitHub() {
+            try {
+                const refreshBtn = document.getElementById('refreshLicensesBtn');
+                const originalText = refreshBtn.innerHTML;
+                refreshBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> جاري التحديث...';
+                refreshBtn.disabled = true;
+
+                const response = await fetch(LICENSES_JSON_URL + '?t=' + new Date().getTime());
+                
+                if (!response.ok) {
+                    throw new Error('فشل في جلب بيانات التراخيص من GitHub');
+                }
+                
+                licenses = await response.json();
+                updateLicensesDisplay();
+                
+                showMessage(document.getElementById('loginMessage'), 'تم تحديث بيانات التراخيص بنجاح', 'success');
+            } catch (error) {
+                console.error('فشل جلب التراخيص من GitHub:', error);
+                showMessage(document.getElementById('loginMessage'), 'فشل تحميل بيانات التراخيص. تأكد من اتصال الإنترنت', 'danger');
+            } finally {
+                const refreshBtn = document.getElementById('refreshLicensesBtn');
+                refreshBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> تحديث من GitHub';
+                refreshBtn.disabled = false;
+            }
+        }
+
+        /**
+         * معالجة تسجيل الدخول
+         */
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const licenseCode = document.getElementById('licenseCode').value.trim();
+            const messageDiv = document.getElementById('loginMessage');
+            const loginBtn = document.getElementById('loginBtn');
+            const loginBtnText = document.getElementById('loginBtnText');
+            const loginSpinner = document.getElementById('loginSpinner');
+            
+            if (!licenseCode) {
+                showMessage(messageDiv, 'يرجى إدخال كود الترخيص', 'danger');
+                return;
+            }
+            
+            // عرض حالة التحميل
+            loginBtn.disabled = true;
+            loginBtnText.textContent = 'جاري التحقق...';
+            loginSpinner.style.display = 'inline-block';
+            
+            try {
+                // محاولة جلب أحدث بيانات التراخيص من GitHub
+                await loadLicensesFromGitHub();
+                
+                // البحث عن الترخيص في القائمة
+                const license = licenses.find(l => l.code === licenseCode);
+                
+                if (!license) {
+                    showMessage(messageDiv, 'كود الترخيص غير صحيح', 'danger');
+                    return;
+                }
+                
+                // التحقق من صلاحية الترخيص
+                const now = new Date();
+                const expiryDate = new Date(license.expiryDate);
+                
+                if (now > expiryDate) {
+                    showMessage(messageDiv, 'كود الترخيص منتهي الصلاحية', 'danger');
+                    return;
+                }
+                
+                // تسجيل الترخيص المستخدم
+                localStorage.setItem('current_license', licenseCode);
+                localStorage.setItem('license_data', JSON.stringify(license));
+                
+                // الانتقال إلى النظام
+                showMessage(messageDiv, 'تم التحقق بنجاح! جارٍ التوجيه إلى النظام...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'ERP.html';
+                }, 1500);
+                
+            } catch (error) {
+                console.error('خطأ في عملية تسجيل الدخول:', error);
+                showMessage(messageDiv, 'حدث خطأ أثناء التحقق من الترخيص', 'danger');
+            } finally {
+                // إعادة تعيين حالة الزر
+                loginBtn.disabled = false;
+                loginBtnText.textContent = 'دخول إلى النظام';
+                loginSpinner.style.display = 'none';
+            }
+        }
+
+        /**
+         * عرض نافذة إدخال كلمة المرور
+         */
+        function showPasswordPrompt(e) {
+            e.preventDefault();
+            document.getElementById('passwordPrompt').classList.add('active');
+            document.getElementById('adminPassword').focus();
+        }
+
+        /**
+         * معالجة إدخال كلمة المرور
+         */
+        function handlePasswordSubmit(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('adminPassword').value;
+            const messageDiv = document.getElementById('passwordMessage');
+            
+            if (password === ADMIN_PASSWORD) {
+                // إخفاء نافذة كلمة المرور وعرض لوحة الإدارة
+                document.getElementById('passwordPrompt').classList.remove('active');
+                document.getElementById('licenseManager').classList.add('active');
+                document.getElementById('adminPassword').value = '';
+                showMessage(messageDiv, '', 'success');
+                
+                // تحميل أحدث بيانات التراخيص
+                loadLicensesFromGitHub();
+            } else {
+                showMessage(messageDiv, 'كلمة المرور غير صحيحة', 'danger');
+            }
+        }
+
+        /**
+         * إغلاق لوحة إدارة التراخيص
+         */
+        function closeLicenseManager() {
+            document.getElementById('licenseManager').classList.remove('active');
+        }
+
+        /**
+         * توليد ترخيص جديد
+         */
+        function generateLicense(e) {
+            if (e) e.preventDefault();
+            
+            const days = parseInt(document.getElementById('licenseDays').value) || 30;
+            const note = document.getElementById('licenseNote').value.trim();
+            const code = generateLicenseCode();
+            const createdDate = new Date();
+            const expiryDate = new Date();
+            expiryDate.setDate(createdDate.getDate() + days);
+            
+            const newLicense = {
+                code: code,
+                createdDate: createdDate.toISOString(),
+                expiryDate: expiryDate.toISOString(),
+                status: 'active',
+                note: note || '',
+                generatedBy: 'System Admin'
+            };
+            
+            licenses.push(newLicense);
+            updateLicensesDisplay();
+            
+            // عرض الترخيص المولد مع إمكانية النسخ
+            const licenseText = `كود الترخيص: ${code}\nالصلاحية: ${days} يوم\nتاريخ الانتهاء: ${expiryDate.toLocaleDateString('ar-YE')}${note ? '\nملاحظة: ' + note : ''}`;
+            
+            alert(`تم توليد الترخيص بنجاح!\n\n${licenseText}\n\nملاحظة: يجب تحديث ملف licenses.json على GitHub يدويًا لتطبيق التغيير للعملاء.`);
+            
+            // نسخ كود الترخيص تلقائياً
+            copyToClipboard(code);
+        }
+
+        /**
+         * توليد كود ترخيص عشوائي
+         */
+        function generateLicenseCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < 16; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+                if ((i + 1) % 4 === 0 && i < 15) {
+                    result += '-';
+                }
+            }
+            return result;
+        }
+
+        /**
+         * نسخ النص إلى الحافظة
+         */
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+
+        /**
+         * تحديث عرض قائمة التراخيص
+         */
+        function updateLicensesDisplay() {
+            const licensesList = document.getElementById('licensesList');
+            const totalLicenses = document.getElementById('totalLicenses');
+            const activeLicenses = document.getElementById('activeLicenses');
+            const expiredLicenses = document.getElementById('expiredLicenses');
+            
+            // تحديث الإحصائيات
+            const now = new Date();
+            const activeCount = licenses.filter(l => new Date(l.expiryDate) > now).length;
+            const expiredCount = licenses.length - activeCount;
+            
+            totalLicenses.textContent = licenses.length;
+            activeLicenses.textContent = activeCount;
+            expiredLicenses.textContent = expiredCount;
+            
+            // عرض قائمة التراخيص
+            if (licenses.length === 0) {
+                licensesList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="bi bi-inbox"></i>
+                        <h4>لا توجد تراخيص</h4>
+                        <p>لم يتم توليد أي تراخيص بعد. استخدم الزر أعلاه لتوليد ترخيص جديد.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // ترتيب التراخيص من الأحدث إلى الأقدم
+            const sortedLicenses = [...licenses].sort((a, b) => new Date(b.createdDate) - new Date(a.createdDate));
+            
+            licensesList.innerHTML = '';
+            sortedLicenses.forEach(license => {
+                const createdDate = new Date(license.createdDate);
+                const expiryDate = new Date(license.expiryDate);
+                const isExpired = new Date() > expiryDate;
+                const daysLeft = Math.ceil((expiryDate - new Date()) / (1000 * 60 * 60 * 24));
+                
+                const licenseElement = document.createElement('div');
+                licenseElement.className = 'license-item';
+                licenseElement.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h5>ترخيص النظام ${license.note ? `- ${license.note}` : ''}</h5>
+                            <div class="license-code">${license.code}</div>
+                            <div class="d-flex flex-wrap gap-3">
+                                <div>
+                                    <small class="text-muted">تاريخ الإنشاء:</small>
+                                    <div>${createdDate.toLocaleDateString('ar-YE')}</div>
+                                </div>
+                                <div>
+                                    <small class="text-muted">تاريخ الانتهاء:</small>
+                                    <div>${expiryDate.toLocaleDateString('ar-YE')}</div>
+                                </div>
+                                <div>
+                                    <small class="text-muted">الأيام المتبقية:</small>
+                                    <div>${daysLeft > 0 ? daysLeft : 'منتهي'}</div>
+                                </div>
+                                <div>
+                                    <small class="text-muted">الحالة:</small>
+                                    <div>
+                                        <span class="license-status ${isExpired ? 'status-expired' : 'status-active'}">
+                                            ${isExpired ? 'منتهي' : 'نشط'}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="license-actions">
+                            <button class="btn btn-sm btn-outline-primary copy-license" data-code="${license.code}">
+                                <i class="bi bi-copy"></i> نسخ
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                licensesList.appendChild(licenseElement);
+            });
+            
+            // إضافة مستمعي الأحداث لأزرار النسخ
+            document.querySelectorAll('.copy-license').forEach(button => {
+                button.addEventListener('click', function() {
+                    const code = this.getAttribute('data-code');
+                    copyToClipboard(code);
+                    this.innerHTML = '<i class="bi bi-check"></i> تم النسخ';
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="bi bi-copy"></i> نسخ';
+                    }, 2000);
+                });
+            });
+        }
+
+        /**
+         * عرض رسالة للمستخدم
+         */
+        function showMessage(element, message, type) {
+            element.innerHTML = '';
+            if (message) {
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type}`;
+                alert.textContent = message;
+                element.appendChild(alert);
+                
+                // إخفاء الرسالة تلقائياً بعد 5 ثواني
+                if (type === 'success' || type === 'danger') {
+                    setTimeout(() => {
+                        alert.remove();
+                    }, 5000);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
